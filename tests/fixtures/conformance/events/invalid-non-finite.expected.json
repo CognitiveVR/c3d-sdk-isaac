@@ -1,0 +1,6 @@
+{
+  "description" : "An infinite point coordinate.",
+  "status" : 400,
+  "field" : "events[0].point.z",
+  "message" : "events[0].point.z: Infinity must be finite"
+}

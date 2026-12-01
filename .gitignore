@@ -1,0 +1,19 @@
+# Keys never go in the repo
+.env
+.env.*
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+
+# Local outputs
+out/
+.isaac-test-deps/
+exts/cognitive3d.isaac/pip_prebundle/
+.test_ext.log

@@ -1,0 +1,120 @@
+# On a version tag: check the tag against the tree, build the extension for each platform and the Python package,
+# smoke-test each build on its own platform, and leave a DRAFT release with them, their checksums and the CHANGELOG
+# section as notes. A person reviews the draft and publishes it; nothing here publishes anything. NVIDIA's community
+# registry lists a published release of a public repository with the topic omniverse-kit-extension by the next day.
+#
+# Dispatched by hand with a version, it is the dry run: the same checks and builds, and no release. Run it on the commit
+# to be tagged, because a failure found only on a pushed tag means deleting and re-pushing the tag.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The x.y.z the tree declares and the tag will name
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # The tag, or a dry run's version; either way read as `${VERSION#v}`. Through the environment, never spliced into a
+  # script, because a dispatch input is free text.
+  VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+
+jobs:
+  verify:
+    name: the tag names the version the tree declares
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: every declaration says the tag's version
+        run: python3 tools/bump_version.py --check "${VERSION#v}"
+      - name: the CHANGELOG has notes for it, dated unless this is a dry run
+        run: |
+          undated=()
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then undated=(--allow-undated); fi
+          python3 tools/release/notes.py "${VERSION#v}" "${undated[@]}" > /dev/null
+
+  build:
+    name: build (${{ matrix.platform }})
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+            extra: --python-package
+          - platform: windows-x86_64
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      # uv builds and resolves; numpy, h5py and watchdog stand in for Isaac Sim's in the smoke test
+      - run: python -m pip install uv==0.10.11 numpy h5py watchdog
+      - name: build
+        run: python tools/release/build.py "${{ matrix.platform }}" dist ${{ matrix.extra }}
+      - name: smoke test
+        run: python tools/release/smoke_test.py dist/*-"${{ matrix.platform }}"-v*.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-${{ matrix.platform }}
+          path: |
+            dist/*.zip
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: draft release
+    needs: build
+    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: build-*
+          path: ${{ runner.temp }}/release
+          merge-multiple: true
+      - name: checksums
+        working-directory: ${{ runner.temp }}/release
+        run: sha256sum -- * > SHA256SUMS && cat SHA256SUMS
+      - name: notes
+        run: python3 tools/release/notes.py "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/notes.md"
+      - name: create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A draft holds no tag until it is published, so creating one again for the same tag makes a second draft.
+          existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq \
+            '.[] | select(.tag_name == env.GITHUB_REF_NAME) | if .draft then "draft" else "published" end')"
+          if [ -n "$existing" ]; then
+            echo "::error::$GITHUB_REF_NAME already has a release ($(paste -sd, - <<< "$existing")). Delete the draft and re-run this job; a published release is never replaced."
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Cognitive3D for Isaac Sim $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP"/release/*

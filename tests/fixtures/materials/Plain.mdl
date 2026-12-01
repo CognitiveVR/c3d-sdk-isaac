@@ -1,0 +1,6 @@
+mdl 1.6;
+
+// A hand-written MDL material with nothing the Asset Converter reads.
+import ::df::*;
+
+export material Plain() = material(surface: material_surface(scattering: df::diffuse_reflection_bsdf(tint: color(0.0, 0.0, 1.0))));

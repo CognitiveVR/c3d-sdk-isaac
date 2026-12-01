@@ -1,0 +1,6 @@
+mdl 1.6;
+
+// A ready-made OmniPBR material in a file of its own, as NVIDIA's conveyors bind them: the Asset Converter writes it white.
+using ::OmniPBR import OmniPBR;
+
+export material Orange(*) = OmniPBR(diffuse_color_constant: color(1.0, 0.5, 0.0));

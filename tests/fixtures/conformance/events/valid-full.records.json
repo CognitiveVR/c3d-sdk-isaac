@@ -1,0 +1,116 @@
+[ {
+  "topic" : "sessionProperties",
+  "record" : {
+    "session_id" : "1700000000_device",
+    "scene_version_id" : 44,
+    "scene_id" : "backend-scene-1",
+    "project_id" : 22,
+    "organization_id" : 11,
+    "data_is_real_time" : true,
+    "data_is_external" : true,
+    "timestamp" : 1700000000,
+    "interval" : null,
+    "properties" : {
+      "c3d.multiplayer.lobbyId" : "6f1c2a9e-3b7d-4c55-9a1e-0d2f4b8c7e61",
+      "c3d.sessionname" : "My session",
+      "c3d.version" : "1.6.2",
+      "score" : 3.5,
+      "tutorial" : true
+    }
+  }
+}, {
+  "topic" : "sessionMetadata",
+  "record" : {
+    "session_id" : "1700000000_device",
+    "scene_version_id" : 44,
+    "scene_id" : "backend-scene-1",
+    "project_id" : 22,
+    "organization_id" : 11,
+    "data_is_real_time" : true,
+    "data_is_external" : true,
+    "earliest_timestamp" : 1700000000000,
+    "latest_timestamp" : 1700000002000,
+    "type" : "event",
+    "multiplayer_lobby_id" : null,
+    "gaze_interval_as_string" : null,
+    "user" : "device",
+    "hmd" : "quest3",
+    "friendly_name" : "My session"
+  }
+}, {
+  "topic" : "event",
+  "record" : {
+    "part_json_event_index" : 400000,
+    "name" : "c3d.objective.complete",
+    "session_id" : "1700000000_device",
+    "scene_version_id" : 44,
+    "scene_id" : "backend-scene-1",
+    "project_id" : 22,
+    "organization_id" : 11,
+    "data_is_real_time" : true,
+    "data_is_external" : true,
+    "object_id" : "obj",
+    "timestamp" : 1700000001500,
+    "x_coord" : 1.0,
+    "y_coord" : 2.0,
+    "z_coord" : 3.0,
+    "properties" : {
+      "first try" : false,
+      "seconds" : 12.5,
+      "step" : "open door"
+    }
+  }
+}, {
+  "topic" : "event",
+  "record" : {
+    "part_json_event_index" : 400001,
+    "name" : "c3d.sceneLoaded",
+    "session_id" : "1700000000_device",
+    "scene_version_id" : 44,
+    "scene_id" : "backend-scene-1",
+    "project_id" : 22,
+    "organization_id" : 11,
+    "data_is_real_time" : true,
+    "data_is_external" : true,
+    "object_id" : null,
+    "timestamp" : 1700000002000,
+    "x_coord" : 0.0,
+    "y_coord" : 0.0,
+    "z_coord" : 0.0,
+    "properties" : { }
+  }
+}, {
+  "topic" : "sessionPart",
+  "record" : {
+    "session_id" : "1700000000_device",
+    "scene_version_id" : 44,
+    "scene_id" : "backend-scene-1",
+    "project_id" : 22,
+    "earliest_timestamp" : 1700000000,
+    "latest_timestamp" : 1700000002
+  }
+}, {
+  "topic" : "sessionMeta",
+  "record" : {
+    "beginTimestamp" : "1.7E9",
+    "endTimestamp" : "1.700000002E9",
+    "friendlyname" : "My session",
+    "gazeinterval" : null,
+    "geo" : {
+      "city" : "Vancouver",
+      "country" : "Canada",
+      "countryIso" : "CA",
+      "subdivision" : "British Columbia",
+      "subdivisionIso" : "BC",
+      "latitude" : 49.25,
+      "longitude" : -123.125
+    },
+    "hmdtype" : "quest3",
+    "multiplayerLobbyId" : null,
+    "partnumber" : 4,
+    "sessionid" : "1700000000_device",
+    "sessiontype" : "event",
+    "userid" : "device",
+    "versionid" : 44
+  }
+} ]

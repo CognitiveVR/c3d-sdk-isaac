@@ -1,0 +1,46 @@
+[project]
+name = "cognitive3d-isaac"
+version = "0.1.0"
+description = "Uploads Isaac Sim Episode Recorder files and Isaac Lab recorder datasets to Cognitive3D as robot sessions, and imports sessions back."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"  # Isaac Sim 6.2's Python
+dependencies = [
+  "numpy>=1.26",
+  "h5py>=3.10",
+  "zstandard>=0.22",
+  "pycapnp>=2",
+  "watchdog>=4",
+  "keyring>=24",  # sign-in keeps the keys in the OS keyring  # filesystem notices for c3d-isaac watch; Isaac Lab's Python already has 4.0
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-xdist>=3",  # pytest -n auto: the CI suite in parallel
+  "lz4>=4",  # the formatter tests' decoder imports it
+  "usd-core==26.8",  # pxr for tests without Isaac: the USD Isaac Sim 6.2 ships (0.26.8); never a runtime dependency
+]
+
+[project.scripts]
+c3d-isaac = "cognitive3d_isaac.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cognitive3d_isaac = ["schemas/*.capnp", "usd_fields/plugInfo.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "isaac: needs Isaac Sim or Isaac Lab installed (runs locally, not in CI)",
+  "formatter: checks against Cognitive3D's pose decoder (not public; not in CI)",
+]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["exts/*/pip_prebundle"]

@@ -1,0 +1,9 @@
+{
+  "Plugins": [{
+    "Type": "resource", "Name": "cognitive3d_isaac_kit_fields", "Root": ".", "LibraryPath": "", "ResourcePath": ".",
+    "Info": {"SdfMetadata": {
+      "hide_in_stage_window": {"type": "bool", "appliesTo": "prims"},
+      "no_delete": {"type": "bool", "appliesTo": "prims"}
+    }}
+  }]
+}

@@ -1,0 +1,6 @@
+{
+  "description" : "An event time in epoch seconds.",
+  "status" : 400,
+  "field" : "events[0].timeMs",
+  "message" : "events[0].timeMs: 1700000001 is before 2017-07-14 UTC in epoch milliseconds (an unset field, seconds instead of milliseconds, or a clock that is not the wall clock)"
+}

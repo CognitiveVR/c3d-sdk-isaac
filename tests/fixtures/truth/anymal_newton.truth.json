@@ -1,0 +1,44 @@
+{
+ "task": "Isaac-Velocity-Rough-AnymalD",
+ "physics": "NewtonCfg",
+ "sim_dt": 0.005,
+ "decimation": 4,
+ "articulations": {
+  "robot": {
+   "joint_names": [
+    "LF_HAA",
+    "LF_HFE",
+    "LF_KFE",
+    "LH_HAA",
+    "LH_HFE",
+    "LH_KFE",
+    "RF_HAA",
+    "RF_HFE",
+    "RF_KFE",
+    "RH_HAA",
+    "RH_HFE",
+    "RH_KFE"
+   ],
+   "body_names": [
+    "base",
+    "LF_HIP",
+    "LF_THIGH",
+    "LF_SHANK",
+    "LF_FOOT",
+    "LH_HIP",
+    "LH_THIGH",
+    "LH_SHANK",
+    "LH_FOOT",
+    "RF_HIP",
+    "RF_THIGH",
+    "RF_SHANK",
+    "RF_FOOT",
+    "RH_HIP",
+    "RH_THIGH",
+    "RH_SHANK",
+    "RH_FOOT"
+   ]
+  }
+ },
+ "rigid_objects": []
+}

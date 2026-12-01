@@ -1,0 +1,47 @@
+[package]
+version = "0.1.0"
+title = "Cognitive3D"
+description = "Uploads finished Isaac Sim Episode Recorder files and Isaac Lab recorder datasets to Cognitive3D as robot sessions, from folders you choose, and shows each one's Session Replay link."
+category = "Analytics"
+authors = ["Cognitive3D"]
+repository = "https://github.com/CognitiveVR/c3d-sdk-isaac"
+keywords = ["cognitive3d", "analytics", "episode recorder", "isaac lab", "dataset", "upload", "replay"]
+readme = "docs/Overview.md"
+changelog = "docs/CHANGELOG.md"
+icon = "data/icon.png"
+preview_image = "data/preview.png"
+
+[dependencies]
+"isaacsim.gui.components" = {}  # Isaac Sim's panel style (get_style), as the Foxglove extension's settings use it
+"isaacsim.replicator.episode_recorder" = {}  # h5py: Isaac Sim 6.2 ships it in this extension (deps/pip_episode_recorder.toml)
+"omni.kit.clipboard" = {}  # the message line's copy button
+"omni.kit.menu.utils" = {}
+"omni.kit.window.filepicker" = {}
+"omni.kit.window.popup_dialog" = {}  # the confirmation before a file is removed from the list
+"omni.mdl.distill_and_bake" = {}  # NVIDIA's MDL distiller: bakes the materials the Asset Converter writes white
+"omni.ui" = {}
+
+# The panel; then the cognitive3d_isaac package and the dependencies Isaac Sim lacks (pycapnp, zstandard, keyring),
+# put there in one pip pass by tools/build_ext.sh. Not [python.pipapi]: Kit installs each requirement with its own
+# `pip install --target`, which drops the second package of a shared namespace (keyring's jaraco.*), as NVIDIA's
+# isaacsim.asset.validation explains of its own dependencies.
+[[python.module]]
+name = "cognitive3d.isaac"
+
+[[python.module]]
+path = "pip_prebundle"
+
+[fswatcher.patterns]
+include = ["*.py"]
+
+[settings]
+# Supported: Isaac Sim 6.x (with Isaac Lab 3.0 for Isaac Lab datasets). The panel says so on anything else.
+exts."cognitive3d.isaac".supported_isaac_sim = "6."
+
+[[test]]
+dependencies = ["omni.kit.ui_test"]
+timeout = 600
+args = ["--/app/file/ignoreUnsavedStage=1", "--/app/fastShutdown=1"]
+
+[documentation]
+pages = ["docs/Overview.md", "docs/CHANGELOG.md"]

@@ -1,0 +1,6 @@
+{
+  "description" : "An event property with a key and no value.",
+  "status" : 400,
+  "field" : "events[0].properties[0]",
+  "message" : "events[0].properties[0]: 'step' has no value set"
+}

@@ -1,0 +1,21 @@
+name: test
+on:
+  push:
+    branches: [main, mvp]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/bump_version.py --check
+      - run: pip install -e ".[dev]"
+      # Tests marked `isaac` need Isaac Sim or Isaac Lab, and `formatter` Cognitive3D's own pose decoder, which isn't
+      # public: both run locally only.
+      - run: pytest -m "not isaac and not formatter" -n auto

@@ -1,0 +1,9 @@
+mdl 1.6;
+
+// Black, and it glows, as Isaac's warehouse lamps (M_Glow).
+import ::df::*;
+
+export material Glow() = material(
+    surface: material_surface(
+        scattering: df::diffuse_reflection_bsdf(tint: color(0.0)),
+        emission: material_emission(emission: df::diffuse_edf(), intensity: color(20000.0, 30000.0, 30000.0))));

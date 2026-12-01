@@ -1,0 +1,123 @@
+{
+ "task": "Isaac-Open-Drawer-Franka",
+ "physics": "NewtonCfg",
+ "articulations": {
+  "robot": {
+   "joint_names": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7",
+    "panda_finger_joint1",
+    "panda_finger_joint2"
+   ],
+   "limits": [
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -1.7627999782562256,
+     1.7627999782562256
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -3.0717999935150146,
+     -0.0697999969124794
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -0.017500000074505806,
+     3.752500057220459
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     0.0,
+     0.03999999910593033
+    ],
+    [
+     0.0,
+     0.03999999910593033
+    ]
+   ],
+   "default": [
+    0.0,
+    -1.100000023841858,
+    0.0,
+    -2.809999942779541,
+    0.0,
+    3.0369999408721924,
+    0.7409999966621399,
+    0.03999999910593033,
+    0.03999999910593033
+   ],
+   "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/IsaacLab/Robots/FrankaEmika/franka_panda.usda",
+   "variants": {
+    "Physics": "mujoco",
+    "Colliders": "primitives"
+   },
+   "init_joint_pos": {
+    "panda_joint1": 0.0,
+    "panda_joint2": -1.1,
+    "panda_joint3": 0.0,
+    "panda_joint4": -2.81,
+    "panda_joint5": 0.0,
+    "panda_joint6": 3.037,
+    "panda_joint7": 0.741,
+    "panda_finger_joint.*": 0.04
+   }
+  },
+  "cabinet": {
+   "joint_names": [
+    "door_left_joint",
+    "door_right_joint",
+    "drawer_bottom_joint",
+    "drawer_top_joint"
+   ],
+   "limits": [
+    [
+     -1.5700000524520874,
+     0.0
+    ],
+    [
+     0.0,
+     1.5700000524520874
+    ],
+    [
+     0.0,
+     0.4000000059604645
+    ],
+    [
+     0.0,
+     0.4000000059604645
+    ]
+   ],
+   "default": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/Isaac/Props/Sektion_Cabinet/sektion_cabinet_instanceable.usd",
+   "variants": null,
+   "init_joint_pos": {
+    "door_left_joint": 0.0,
+    "door_right_joint": 0.0,
+    "drawer_bottom_joint": 0.0,
+    "drawer_top_joint": 0.0
+   }
+  }
+ }
+}

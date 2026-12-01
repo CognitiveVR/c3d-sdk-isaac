@@ -1,0 +1,29 @@
+{
+ "task": "Isaac-Reach-UR10",
+ "physics": "NewtonCfg",
+ "sim_dt": 0.008333333333333333,
+ "decimation": 4,
+ "articulations": {
+  "robot": {
+   "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+   ],
+   "body_names": [
+    "base_link",
+    "shoulder_link",
+    "upper_arm_link",
+    "forearm_link",
+    "wrist_1_link",
+    "wrist_2_link",
+    "wrist_3_link",
+    "ee_link"
+   ]
+  }
+ },
+ "rigid_objects": []
+}

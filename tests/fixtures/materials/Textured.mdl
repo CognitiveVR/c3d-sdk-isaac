@@ -1,0 +1,11 @@
+mdl 1.6;
+
+// Its colour is a texture read in the material's own code, as Unreal-made MDL files do.
+import ::df::*;
+import ::state::*;
+import ::tex::*;
+
+export material Textured(uniform texture_2d image = texture_2d("./T_Red.tga", ::tex::gamma_srgb)) = material(
+    surface: material_surface(
+        scattering: df::diffuse_reflection_bsdf(
+            tint: tex::lookup_color(image, float2(state::texture_coordinate(0).x, state::texture_coordinate(0).y)))));

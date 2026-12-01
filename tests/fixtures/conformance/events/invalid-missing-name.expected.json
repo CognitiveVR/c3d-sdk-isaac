@@ -1,0 +1,6 @@
+{
+  "description" : "An event with an empty name.",
+  "status" : 400,
+  "field" : "events[0].name",
+  "message" : "events[0].name: must not be empty"
+}

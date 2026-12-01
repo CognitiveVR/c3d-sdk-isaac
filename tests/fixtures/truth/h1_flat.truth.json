@@ -1,0 +1,54 @@
+{
+ "task": "Isaac-Velocity-Flat-H1",
+ "physics": "NewtonCfg",
+ "sim_dt": 0.005,
+ "decimation": 4,
+ "articulations": {
+  "robot": {
+   "joint_names": [
+    "left_hip_yaw",
+    "left_hip_roll",
+    "left_hip_pitch",
+    "left_knee",
+    "left_ankle",
+    "right_hip_yaw",
+    "right_hip_roll",
+    "right_hip_pitch",
+    "right_knee",
+    "right_ankle",
+    "torso",
+    "left_shoulder_pitch",
+    "left_shoulder_roll",
+    "left_shoulder_yaw",
+    "left_elbow",
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_yaw",
+    "right_elbow"
+   ],
+   "body_names": [
+    "pelvis",
+    "left_hip_yaw_link",
+    "left_hip_roll_link",
+    "left_hip_pitch_link",
+    "left_knee_link",
+    "left_ankle_link",
+    "right_hip_yaw_link",
+    "right_hip_roll_link",
+    "right_hip_pitch_link",
+    "right_knee_link",
+    "right_ankle_link",
+    "torso_link",
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_link"
+   ]
+  }
+ },
+ "rigid_objects": []
+}
