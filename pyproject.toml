@@ -1,6 +1,6 @@
 [project]
 name = "cognitive3d-isaac"
-version = "0.1.0"
+version = "0.1.1"
 description = "Uploads Isaac Sim Episode Recorder files and Isaac Lab recorder datasets to Cognitive3D as robot sessions, and imports sessions back."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"  # Isaac Sim 6.2's Python

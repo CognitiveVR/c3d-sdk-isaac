@@ -1,7 +1,7 @@
 [package]
-version = "0.1.0"
+version = "0.1.1"
 title = "Cognitive3D"
-description = "Uploads finished Isaac Sim Episode Recorder files and Isaac Lab recorder datasets to Cognitive3D as robot sessions, from folders you choose, and shows each one's Session Replay link."
+description = "Replay your Isaac Sim and Isaac Lab runs in Cognitive3D."
 category = "Analytics"
 authors = ["Cognitive3D"]
 repository = "https://github.com/CognitiveVR/c3d-sdk-isaac"

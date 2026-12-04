@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.1] - 2026-12-03
+
+- The Cognitive3D logo as the extension's icon and preview, and a one-line description.
+
 ## [0.1.0] - 2026-11-30
 
 The first release, for Isaac Sim 6.2 (and Isaac Lab 3.0.0 for Isaac Lab datasets) on Linux x86_64 and Windows x86_64.
